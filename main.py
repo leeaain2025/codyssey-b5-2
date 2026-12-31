@@ -1,5 +1,13 @@
 """Mini Git 실행 파일. 명령을 해석하고 결과를 출력하는 REPL."""
 
+"""
+이 함수에 진입하기 전에 먼저 검증되어야 할 부분을 앞단에 배치하던지 외부로 빼내던지
+그 함수의 에러를 핸들링 하는 부분은 하단에 가야
+
+client -> DTO -> server reques DTO(validate) -> controller -> service
+""" 
+
+# 렉서, 파서, 토크나이저
 import shlex
 
 from minigit.repository import GitError, Repository
@@ -23,7 +31,12 @@ class MiniGit:
             "SEARCH": (self.search, (1,)),
         }
 
-    def execute(self, line):
+
+    def execute(self, line):  # lex_and_excute 이런 이름이 더 나을 듯
+        # 이 메서드의 책임이 너무 많음
+
+        # 여기에 repo exist validation부터 먼저 오는게 ...
+
         """파싱 -> 검사 -> 실행. 잘못된 입력이면 GitError를 일으킨다."""
         try:
             name, *args = shlex.split(line)  # 따옴표 안의 공백을 보존한다.
