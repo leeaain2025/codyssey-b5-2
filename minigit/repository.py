@@ -3,8 +3,8 @@
 from dataclasses import dataclass
 from datetime import datetime
 
-from algorithms import find_ancestors, merge_sort, shortest_path, topological_order
-from inverted_index import InvertedIndex
+from minigit.algorithms import find_ancestors, merge_sort, shortest_path, topological_order
+from minigit.inverted_index import InvertedIndex
 
 
 class GitError(Exception):

@@ -2,7 +2,7 @@
 
 import shlex
 
-from repository import GitError, Repository
+from minigit.repository import GitError, Repository
 
 
 class MiniGit:

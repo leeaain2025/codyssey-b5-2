@@ -4,9 +4,9 @@ import random
 import unittest
 from datetime import datetime, timedelta
 
-from algorithms import find_ancestors, merge_sort, shortest_path, topological_order
+from minigit.algorithms import find_ancestors, merge_sort, shortest_path, topological_order
 from main import MiniGit
-from repository import GitError
+from minigit.repository import GitError
 
 
 def random_graph(size):
