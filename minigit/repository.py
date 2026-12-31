@@ -35,6 +35,7 @@ class Repository:
     def commit(self, message, extra_parents=()):
         """HEAD를 부모로 하는 커밋을 만들고 현재 브랜치와 역색인을 갱신한다."""
         current = self.branches[self.head]
+
         parents = (current, *extra_parents) if current else ()
         # 커밋은 삭제되지 않으므로 개수 기반 번호는 중복되지 않는다.
         new_hash = f"c{len(self.commits) + 1:04d}"

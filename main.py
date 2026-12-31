@@ -29,13 +29,17 @@ class MiniGit:
             name, *args = shlex.split(line)  # 따옴표 안의 공백을 보존한다.
         except ValueError:  # 닫히지 않은 따옴표
             raise GitError("Invalid args") from None
+        
         if name.upper() not in self.commands:
             raise GitError(f"Unknown command: {name}")
         handler, arg_counts = self.commands[name.upper()]
+        
         if len(args) not in arg_counts or not all(arg.strip() for arg in args):
             raise GitError("Invalid args")
+        
         if self.repo is None and handler != self.init:
             raise GitError("Not initialized. Run: INIT <user_name>")
+        
         return handler(*args)
 
     def init(self, user_name):
@@ -114,7 +118,7 @@ def main():
     app = MiniGit()
     while True:
         try:
-            line = input("mini-git> ").strip()
+            line = input("mini-git ▶︎ ").strip()
         except (EOFError, KeyboardInterrupt):
             print()
             break
